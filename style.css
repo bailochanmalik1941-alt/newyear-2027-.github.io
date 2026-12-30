@@ -1,0 +1,195 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #10172a,
+        #28365c,
+        #433078
+    );
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: white;
+    margin-bottom: 25px;
+}
+
+header h2 {
+    font-size: 25px;
+}
+
+.status {
+    color: #4ade80;
+    font-size: 13px;
+}
+
+.wish-card {
+    background: rgba(255, 255, 255, 0.96);
+
+    padding: 35px 25px;
+
+    border-radius: 22px;
+
+    text-align: center;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #1e293b;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    text-align: left;
+
+    color: #334155;
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+
+    padding: 15px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+
+    outline: none;
+    font-size: 15px;
+
+    margin-bottom: 20px;
+}
+
+input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px #6366f130;
+}
+
+button {
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #9333ea
+    );
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #6366f155;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 20px;
+
+    background: #f1f5ff;
+
+    border-radius: 15px;
+
+    animation: appear 0.5s ease;
+}
+
+.result h2 {
+    color: #4f46e5;
+    margin-bottom: 15px;
+}
+
+#wishMessage {
+    color: #334155;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.copy-btn {
+    margin-top: 20px;
+    background: #0f172a;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    color: #cbd5e1;
+
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .wish-card {
+        padding: 28px 18px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}

@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WishCraft | Personalized Wishes</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h2>✨ WishCraft</h2>
+            <span class="status">● Online</span>
+        </header>
+
+        <main class="wish-card">
+
+            <div class="icon">💌</div>
+
+            <h1>Make Someone Smile</h1>
+
+            <p class="subtitle">
+                Create a beautiful personalized wish
+                for someone special.
+            </p>
+
+            <label for="username">Enter Your Name</label>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your full name..."
+            >
+
+            <button id="generateBtn">
+                Generate My Wish ✨
+            </button>
+
+            <div id="result" class="result hidden">
+
+                <h2>Your Special Wish ❤️</h2>
+
+                <p id="wishMessage"></p>
+
+                <button id="copyBtn" class="copy-btn">
+                    📋 Copy Wish
+                </button>
+
+            </div>
+
+        </main>
+
+        <footer>
+            Made with ❤️ to spread happiness.
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
