@@ -1,217 +1,400 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Happy New Year 2027 | Special Wishes</title>
+    <meta name="theme-color" content="#080817">
+
+    <title>2027 | Your New Beginning</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-    <div class="stars"></div>
+    <!-- BACKGROUND EFFECTS -->
 
-    <!-- MUSIC BUTTON -->
-    <button class="music-btn" id="musicBtn">
-        🎵 Play Music
-    </button>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="stars" id="stars"></div>
 
-    <!-- HERO SECTION -->
-    <section class="hero">
-
-        <div class="hero-content">
-
-            <p class="top-text">✨ A NEW BEGINNING ✨</p>
-
-            <h1>WELCOME TO <span>2027</span></h1>
-
-            <p class="subtitle">
-                A fresh year. A fresh start. A thousand new possibilities.
-            </p>
-
-            <div class="name-box" id="nameBox">
-
-                <h2>Who deserves a special wish today?</h2>
-
-                <input
-                    type="text"
-                    id="userName"
-                    placeholder="Enter your beautiful name..."
-                    maxlength="30"
-                >
-
-                <button onclick="generateWish()">
-                    Generate My Wishes ✨
-                </button>
-
-            </div>
-
-            <!-- PERSONALIZED WISH -->
-            <div class="wish-result" id="wishResult">
-
-                <h1 id="wishTitle"></h1>
-
-                <p id="wishMessage"></p>
-
-                <button onclick="celebrate()">
-                    Celebrate Again 🎉
-                </button>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- FIREWORKS -->
     <canvas id="fireworks"></canvas>
+    <canvas id="confetti"></canvas>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="#" class="logo">
+            <span>✦</span> 2027 EXPERIENCE
+        </a>
+
+        <button class="music-button" id="musicBtn">
+            <span id="musicIcon">♫</span>
+            <span id="musicText">Play Music</span>
+        </button>
+
+    </nav>
 
 
-    <!-- CAREER REWARD SECTION -->
-    <section class="rewards">
+    <!-- HERO -->
 
-        <div class="section-heading">
+    <main>
 
-            <p>YOUR FUTURE STARTS NOW</p>
+        <section class="hero" id="home">
 
-            <h2>🎁 Claim Your New Year Reward</h2>
+            <div class="hero-content">
 
-            <p>
-                You worked hard. You learned. You struggled.
-                Now it's time to believe in yourself.
-            </p>
+                <div class="live-tag">
+                    <span class="live-dot"></span>
+                    A NEW CHAPTER BEGINS
+                </div>
 
-            <h3>Scratch your cards and discover your 2027 motivation!</h3>
+                <p class="eyebrow">GOODBYE OLD LIMITS. HELLO NEW DREAMS.</p>
 
-        </div>
+                <h1 class="year-title">
+                    HAPPY<br>
+                    <span class="year">2027</span>
+                </h1>
+
+                <div class="hero-line"></div>
+
+                <h2 class="hero-subtitle">
+                    Your story. Your dreams. Your year.
+                </h2>
+
+                <p class="hero-description">
+                    A new year is not just a new beginning.
+                    It's another opportunity to become the person
+                    you always wanted to be.
+                </p>
 
 
-        <div class="reward-container">
+                <!-- NAME INPUT -->
 
-            <!-- CARD 1 -->
-            <div class="reward-card">
+                <div class="name-panel" id="namePanel">
 
-                <div class="reward-content">
+                    <div class="gift-icon">🎁</div>
 
-                    <div class="reward-icon">🤖</div>
+                    <h3>A Special Wish Awaits You</h3>
 
-                    <h3>AI & Machine Learning</h3>
+                    <p>Enter your name to unlock your 2027 experience.</p>
 
-                    <p>
-                        May 2027 bring you closer to becoming an
-                        amazing AI/ML Engineer.
-                    </p>
+                    <div class="input-wrapper">
 
-                    <span>YOUR REWARD: DREAM BIG!</span>
+                        <span>✧</span>
+
+                        <input
+                            type="text"
+                            id="userName"
+                            placeholder="Enter your name..."
+                            maxlength="30"
+                            autocomplete="name"
+                        >
+
+                    </div>
+
+                    <button class="primary-button" id="wishButton">
+                        Reveal My Wishes
+                        <span>→</span>
+                    </button>
+
+                    <p class="input-error" id="inputError"></p>
 
                 </div>
 
-                <canvas class="scratch-canvas"></canvas>
 
-                <p class="scratch-label">✨ SCRATCH HERE ✨</p>
+                <!-- WISH RESULT -->
+
+                <div class="wish-panel" id="wishPanel">
+
+                    <div class="wish-badge">
+                        ✨ A MESSAGE JUST FOR YOU ✨
+                    </div>
+
+                    <h2 id="wishTitle"></h2>
+
+                    <div class="typing-message" id="wishMessage"></div>
+
+                    <div class="wish-signature">
+                        WITH LOVE & BEST WISHES ❤️
+                    </div>
+
+                    <button class="celebrate-button" id="celebrateButton">
+                        🎉 Celebrate Again
+                    </button>
+
+                </div>
 
             </div>
 
 
-            <!-- CARD 2 -->
-            <div class="reward-card">
+            <div class="scroll-indicator">
+                <span>SCROLL TO DISCOVER YOUR REWARD</span>
+                <div class="scroll-arrow">↓</div>
+            </div>
 
-                <div class="reward-content">
+        </section>
 
-                    <div class="reward-icon">📊</div>
 
-                    <h3>Data Analytics</h3>
+        <!-- REWARD SECTION -->
 
-                    <p>
-                        Turn your curiosity into knowledge and
-                        your knowledge into opportunities.
-                    </p>
+        <section class="reward-section" id="rewards">
 
-                    <span>YOUR REWARD: KEEP LEARNING!</span>
+            <div class="section-top">
 
+                <span class="section-label">
+                    ✦ YOUR NEXT LEVEL STARTS HERE ✦
+                </span>
+
+                <h2>
+                    Claim Your <span>2027 Reward</span>
+                </h2>
+
+                <p>
+                    Every effort deserves appreciation.
+                    Every dream deserves a chance.
+                    You have four special rewards waiting for you.
+                </p>
+
+                <div class="scratch-instruction">
+                    <span class="scratch-sparkle">✦</span>
+                    Scratch the golden surface to unlock your surprise!
+                    <span class="scratch-sparkle">✦</span>
                 </div>
-
-                <canvas class="scratch-canvas"></canvas>
-
-                <p class="scratch-label">✨ SCRATCH HERE ✨</p>
 
             </div>
 
 
-            <!-- CARD 3 -->
-            <div class="reward-card">
+            <div class="reward-grid">
 
-                <div class="reward-content">
+                <!-- REWARD 1 -->
 
-                    <div class="reward-icon">💻</div>
+                <article class="reward-card card-ai">
 
-                    <h3>Full Stack Development</h3>
+                    <div class="reward-inner">
 
-                    <p>
-                        Build amazing projects, solve real problems
-                        and create something extraordinary.
-                    </p>
+                        <div class="card-top">
+                            <span>01 / FUTURE TECH</span>
+                            <span>✧</span>
+                        </div>
 
-                    <span>YOUR REWARD: BUILD YOUR FUTURE!</span>
+                        <div class="card-icon">🤖</div>
 
-                </div>
+                        <h3>AI & MACHINE LEARNING</h3>
 
-                <canvas class="scratch-canvas"></canvas>
+                        <p>
+                            Train your mind, build intelligent systems
+                            and turn your imagination into innovation.
+                        </p>
 
-                <p class="scratch-label">✨ SCRATCH HERE ✨</p>
+                        <div class="reward-result">
+                            <span>YOUR 2027 REWARD</span>
+                            <h4>THE AI INNOVATOR</h4>
+                            <p>
+                                May your algorithms be smarter,
+                                your projects bigger and your knowledge limitless.
+                            </p>
+                            <strong>KEEP BUILDING THE FUTURE 🚀</strong>
+                        </div>
+
+                    </div>
+
+                    <canvas class="scratch-layer"></canvas>
+
+                    <div class="scratch-overlay-text">
+                        <span>✦</span>
+                        <strong>YOUR FUTURE IS WAITING</strong>
+                        <small>SCRATCH TO UNLOCK</small>
+                        <span>2027</span>
+                    </div>
+
+                    <div class="card-status">LOCKED</div>
+
+                </article>
+
+
+                <!-- REWARD 2 -->
+
+                <article class="reward-card card-data">
+
+                    <div class="reward-inner">
+
+                        <div class="card-top">
+                            <span>02 / SMART THINKING</span>
+                            <span>✧</span>
+                        </div>
+
+                        <div class="card-icon">📊</div>
+
+                        <h3>DATA ANALYTICS</h3>
+
+                        <p>
+                            Discover patterns, find insights and turn
+                            raw information into powerful decisions.
+                        </p>
+
+                        <div class="reward-result">
+                            <span>YOUR 2027 REWARD</span>
+                            <h4>THE DATA MASTER</h4>
+                            <p>
+                                May every dataset teach you something
+                                new and every dashboard tell a great story.
+                            </p>
+                            <strong>TURN DATA INTO SUCCESS 📈</strong>
+                        </div>
+
+                    </div>
+
+                    <canvas class="scratch-layer"></canvas>
+
+                    <div class="scratch-overlay-text">
+                        <span>✦</span>
+                        <strong>YOUR FUTURE IS WAITING</strong>
+                        <small>SCRATCH TO UNLOCK</small>
+                        <span>2027</span>
+                    </div>
+
+                    <div class="card-status">LOCKED</div>
+
+                </article>
+
+
+                <!-- REWARD 3 -->
+
+                <article class="reward-card card-dev">
+
+                    <div class="reward-inner">
+
+                        <div class="card-top">
+                            <span>03 / DIGITAL WORLD</span>
+                            <span>✧</span>
+                        </div>
+
+                        <div class="card-icon">💻</div>
+
+                        <h3>FULL STACK DEVELOPMENT</h3>
+
+                        <p>
+                            Create beautiful websites, solve real
+                            problems and transform ideas into products.
+                        </p>
+
+                        <div class="reward-result">
+                            <span>YOUR 2027 REWARD</span>
+                            <h4>THE CODE ARCHITECT</h4>
+                            <p>
+                                May your code be cleaner, your creativity
+                                stronger and your portfolio extraordinary.
+                            </p>
+                            <strong>BUILD SOMETHING AMAZING 💎</strong>
+                        </div>
+
+                    </div>
+
+                    <canvas class="scratch-layer"></canvas>
+
+                    <div class="scratch-overlay-text">
+                        <span>✦</span>
+                        <strong>YOUR FUTURE IS WAITING</strong>
+                        <small>SCRATCH TO UNLOCK</small>
+                        <span>2027</span>
+                    </div>
+
+                    <div class="card-status">LOCKED</div>
+
+                </article>
+
+
+                <!-- REWARD 4 -->
+
+                <article class="reward-card card-growth">
+
+                    <div class="reward-inner">
+
+                        <div class="card-top">
+                            <span>04 / PERSONAL SUCCESS</span>
+                            <span>✧</span>
+                        </div>
+
+                        <div class="card-icon">🏆</div>
+
+                        <h3>CAREER & PERSONAL GROWTH</h3>
+
+                        <p>
+                            Build confidence, improve your skills,
+                            overcome challenges and reach new heights.
+                        </p>
+
+                        <div class="reward-result">
+                            <span>YOUR 2027 REWARD</span>
+                            <h4>THE SUCCESS STORY</h4>
+                            <p>
+                                May you find amazing opportunities,
+                                meaningful experiences and the career you deserve.
+                            </p>
+                            <strong>YOUR TIME TO SHINE 🌟</strong>
+                        </div>
+
+                    </div>
+
+                    <canvas class="scratch-layer"></canvas>
+
+                    <div class="scratch-overlay-text">
+                        <span>✦</span>
+                        <strong>YOUR FUTURE IS WAITING</strong>
+                        <small>SCRATCH TO UNLOCK</small>
+                        <span>2027</span>
+                    </div>
+
+                    <div class="card-status">LOCKED</div>
+
+                </article>
 
             </div>
 
 
-            <!-- CARD 4 -->
-            <div class="reward-card">
+            <!-- COMPLETION -->
 
-                <div class="reward-content">
+            <div class="reward-footer">
 
-                    <div class="reward-icon">🏆</div>
+                <div class="completion-icon">✦</div>
 
-                    <h3>Dream Career & Success</h3>
+                <h2>2027 IS YOUR TIME TO SHINE!</h2>
 
-                    <p>
-                        Your dedication will take you places.
-                        Never stop believing in your potential.
-                    </p>
+                <p>
+                    Remember: success is not magic.
+                    It is consistency, patience, courage and hard work.
+                    Believe in yourself. Your journey is just beginning.
+                </p>
 
-                    <span>YOUR REWARD: YOU CAN DO IT!</span>
-
-                </div>
-
-                <canvas class="scratch-canvas"></canvas>
-
-                <p class="scratch-label">✨ SCRATCH HERE ✨</p>
+                <button id="finalCelebrate">
+                    Celebrate My New Beginning ✨
+                </button>
 
             </div>
 
-        </div>
+        </section>
 
-        <div class="final-message">
+    </main>
 
-            <h2>🌟 Make 2027 Your Year!</h2>
 
-            <p>
-                Don't wait for opportunities.
-                Create them. Don't fear failure.
-                Learn from it. Keep moving forward!
-            </p>
-
-        </div>
-
-    </section>
-
+    <!-- FOOTER -->
 
     <footer>
-        Made with ❤️ to celebrate new beginnings | 2027
+
+        <div class="footer-logo">✦ 2027 ✦</div>
+
+        <p>Made with ❤️ to celebrate your dreams and success.</p>
+
+        <span>NEW YEAR • NEW GOALS • NEW POSSIBILITIES</span>
+
     </footer>
 
 
