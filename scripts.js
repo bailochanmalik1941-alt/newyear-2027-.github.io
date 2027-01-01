@@ -1,181 +1,191 @@
 
-/* =========================================
-   NEW YEAR 2027 - JAVASCRIPT
-========================================= */
+/* =====================================
+   1. ANIMATED STAR BACKGROUND
+===================================== */
+
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 100; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.animationDelay = Math.random() * 4 + "s";
+    star.style.animationDuration = 2 + Math.random() * 4 + "s";
+
+    starsContainer.appendChild(star);
+}
 
 
-/* =========================================
-   1. PERSONALIZED WISH
-========================================= */
+/* =====================================
+   2. PERSONALIZED NEW YEAR WISHES
+===================================== */
 
 const userName = document.getElementById("userName");
-const wishBtn = document.getElementById("wishBtn");
-const wishContainer = document.getElementById("wishContainer");
-const wishHeading = document.getElementById("wishHeading");
+const wishButton = document.getElementById("wishButton");
+
+const namePanel = document.getElementById("namePanel");
+const wishPanel = document.getElementById("wishPanel");
+
+const wishTitle = document.getElementById("wishTitle");
 const wishMessage = document.getElementById("wishMessage");
 
-wishBtn.addEventListener("click", () => {
+const inputError = document.getElementById("inputError");
+
+let typingTimer;
+
+
+function generateWish() {
 
     const name = userName.value.trim();
 
-    if (name === "") {
-        alert("Please enter your name first!");
+    if (!name) {
+
+        inputError.textContent = "Please enter your name first!";
+
         userName.focus();
+
         return;
     }
 
-    wishHeading.textContent = `Happy New Year 2027, ${name}!`;
+    if (!/^[\p{L}\p{M} .'-]+$/u.test(name)) {
 
-    wishMessage.textContent =
-        `${name}, may 2027 become your most successful year. ` +
-        `May you achieve your career goals, build amazing projects, ` +
-        `improve your skills and turn your dreams into reality. ` +
-        `Believe in yourself. Your best chapter starts now!`;
+        inputError.textContent = "Please enter a valid name.";
 
-    wishContainer.classList.add("show");
+        return;
+    }
 
-    wishContainer.scrollIntoView({
+    inputError.textContent = "";
+
+    const message =
+        `Dear ${name}, welcome to an extraordinary new chapter! ` +
+        `May 2027 bring you happiness, good health, confidence, ` +
+        `new opportunities and incredible achievements. ` +
+        `May your hard work turn into success, your failures turn ` +
+        `into lessons and your dreams turn into reality. Never compare ` +
+        `your journey with anyone else's. Believe in your talent, ` +
+        `keep improving your skills and never stop moving forward. ` +
+        `The world is waiting to see what you can achieve. ` +
+        `Make every day count. Your best chapter starts NOW! ❤️`;
+
+    wishTitle.textContent = `Happy New Year, ${name}! 🎉`;
+
+    wishMessage.textContent = "";
+
+    namePanel.style.display = "none";
+
+    wishPanel.classList.remove("active");
+
+    void wishPanel.offsetWidth;
+
+    wishPanel.classList.add("active");
+
+    clearInterval(typingTimer);
+
+    let index = 0;
+
+    typingTimer = setInterval(() => {
+
+        wishMessage.textContent += message[index];
+
+        index++;
+
+        if (index >= message.length) {
+
+            clearInterval(typingTimer);
+
+        }
+
+    }, 28);
+
+    celebrate();
+
+    wishPanel.scrollIntoView({
         behavior: "smooth",
         block: "center"
     });
+}
 
-    launchConfetti(120);
-});
 
-userName.addEventListener("keydown", (event) => {
+wishButton.addEventListener("click", generateWish);
+
+userName.addEventListener("keydown", event => {
 
     if (event.key === "Enter") {
-        wishBtn.click();
+        generateWish();
     }
 
 });
 
 
-/* =========================================
-   2. ANIMATED STAR BACKGROUND
-========================================= */
+/* =====================================
+   3. FIREWORKS ENGINE
+===================================== */
 
-const starsCanvas = document.getElementById("starsCanvas");
-const starsCtx = starsCanvas.getContext("2d");
-
-let stars = [];
-
-function resizeStars() {
-
-    starsCanvas.width = window.innerWidth;
-    starsCanvas.height = window.innerHeight;
-
-    stars = [];
-
-    for (let i = 0; i < 120; i++) {
-
-        stars.push({
-            x: Math.random() * starsCanvas.width,
-            y: Math.random() * starsCanvas.height,
-            radius: Math.random() * 1.8,
-            alpha: Math.random(),
-            speed: Math.random() * 0.02 + 0.005
-        });
-
-    }
-
-}
-
-function animateStars() {
-
-    starsCtx.clearRect(
-        0,
-        0,
-        starsCanvas.width,
-        starsCanvas.height
-    );
-
-    stars.forEach(star => {
-
-        star.alpha += star.speed;
-
-        if (star.alpha >= 1 || star.alpha <= 0.1) {
-            star.speed *= -1;
-        }
-
-        starsCtx.beginPath();
-
-        starsCtx.arc(
-            star.x,
-            star.y,
-            star.radius,
-            0,
-            Math.PI * 2
-        );
-
-        starsCtx.fillStyle =
-            `rgba(255,255,255,${star.alpha})`;
-
-        starsCtx.fill();
-
-    });
-
-    requestAnimationFrame(animateStars);
-
-}
-
-resizeStars();
-animateStars();
-
-
-/* =========================================
-   3. FIREWORKS SYSTEM
-========================================= */
-
-const fireworksCanvas =
-    document.getElementById("fireworksCanvas");
-
-const fireworksCtx =
-    fireworksCanvas.getContext("2d");
+const fireCanvas = document.getElementById("fireworks");
+const fireCtx = fireCanvas.getContext("2d");
 
 let fireworks = [];
+let fireAnimationStarted = false;
 
 function resizeFireworks() {
 
-    fireworksCanvas.width = window.innerWidth;
-    fireworksCanvas.height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    fireCanvas.width = window.innerWidth * dpr;
+    fireCanvas.height = window.innerHeight * dpr;
+
+    fireCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
 }
 
 resizeFireworks();
 
+window.addEventListener("resize", resizeFireworks);
+
+
 function createFirework(x, y) {
 
     const colors = [
-        "#00e5ff",
-        "#ffd166",
-        "#a855f7",
-        "#ff4d6d",
-        "#ffffff"
+        "#ffd36b",
+        "#ff4f91",
+        "#8c6bff",
+        "#55eaff",
+        "#ffffff",
+        "#55ffbb"
     ];
 
     const color = colors[
         Math.floor(Math.random() * colors.length)
     ];
 
-    for (let i = 0; i < 65; i++) {
+    const count = 90;
 
-        const angle = Math.random() * Math.PI * 2;
+    for (let i = 0; i < count; i++) {
 
-        const speed = Math.random() * 5 + 1;
+        const angle = (Math.PI * 2 * i) / count;
+
+        const speed = Math.random() * 5 + 1.5;
 
         fireworks.push({
 
-            x: x,
-            y: y,
+            x,
+            y,
 
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
 
             alpha: 1,
-            radius: Math.random() * 3 + 1,
 
-            color: color
+            decay: Math.random() * 0.012 + 0.008,
+
+            radius: Math.random() * 2.5 + 1,
+
+            color
 
         });
 
@@ -183,27 +193,39 @@ function createFirework(x, y) {
 
 }
 
+
 function animateFireworks() {
 
-    fireworksCtx.clearRect(
+    fireCtx.clearRect(
         0,
         0,
-        fireworksCanvas.width,
-        fireworksCanvas.height
+        window.innerWidth,
+        window.innerHeight
     );
 
     fireworks.forEach((particle, index) => {
 
         particle.x += particle.vx;
+
         particle.y += particle.vy;
 
         particle.vy += 0.035;
 
-        particle.alpha -= 0.012;
+        particle.vx *= 0.99;
 
-        fireworksCtx.beginPath();
+        particle.alpha -= particle.decay;
 
-        fireworksCtx.arc(
+        fireCtx.globalAlpha = Math.max(0, particle.alpha);
+
+        fireCtx.fillStyle = particle.color;
+
+        fireCtx.shadowBlur = 12;
+
+        fireCtx.shadowColor = particle.color;
+
+        fireCtx.beginPath();
+
+        fireCtx.arc(
             particle.x,
             particle.y,
             particle.radius,
@@ -211,21 +233,18 @@ function animateFireworks() {
             Math.PI * 2
         );
 
-        fireworksCtx.fillStyle =
-            particle.color;
-
-        fireworksCtx.globalAlpha =
-            Math.max(0, particle.alpha);
-
-        fireworksCtx.fill();
+        fireCtx.fill();
 
         if (particle.alpha <= 0) {
+
             fireworks.splice(index, 1);
+
         }
 
     });
 
-    fireworksCtx.globalAlpha = 1;
+    fireCtx.globalAlpha = 1;
+    fireCtx.shadowBlur = 0;
 
     requestAnimationFrame(animateFireworks);
 
@@ -234,52 +253,81 @@ function animateFireworks() {
 animateFireworks();
 
 
-/* =========================================
-   4. CONFETTI SYSTEM
-========================================= */
+function launchFireworks(amount = 7) {
 
-const confettiCanvas =
-    document.getElementById("confettiCanvas");
+    for (let i = 0; i < amount; i++) {
 
-const confettiCtx =
-    confettiCanvas.getContext("2d");
+        setTimeout(() => {
 
-let confettiParticles = [];
+            createFirework(
+
+                Math.random() * window.innerWidth,
+
+                Math.random() * window.innerHeight * 0.65
+
+            );
+
+        }, i * 350);
+
+    }
+
+}
+
+
+/* =====================================
+   4. CONFETTI CELEBRATION
+===================================== */
+
+const confettiCanvas = document.getElementById("confetti");
+
+const confettiCtx = confettiCanvas.getContext("2d");
+
+let confettiPieces = [];
 
 function resizeConfetti() {
 
-    confettiCanvas.width = window.innerWidth;
-    confettiCanvas.height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    confettiCanvas.width = window.innerWidth * dpr;
+
+    confettiCanvas.height = window.innerHeight * dpr;
+
+    confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
 }
 
 resizeConfetti();
 
-function launchConfetti(amount = 100) {
+window.addEventListener("resize", resizeConfetti);
+
+
+function launchConfetti(amount = 180) {
 
     const colors = [
-        "#00e5ff",
-        "#ffd166",
-        "#a855f7",
-        "#ff4d6d",
+        "#ffd36b",
+        "#ff4f91",
+        "#9b72ff",
+        "#55eaff",
         "#ffffff"
     ];
 
     for (let i = 0; i < amount; i++) {
 
-        confettiParticles.push({
+        confettiPieces.push({
 
-            x: Math.random() * confettiCanvas.width,
+            x: Math.random() * window.innerWidth,
 
             y: -20 - Math.random() * 300,
 
-            size: Math.random() * 7 + 3,
+            size: Math.random() * 8 + 4,
 
             speed: Math.random() * 4 + 2,
 
-            drift: Math.random() * 3 - 1.5,
-
             rotation: Math.random() * 360,
+
+            rotateSpeed: Math.random() * 10 - 5,
+
+            sway: Math.random() * 2,
 
             color: colors[
                 Math.floor(Math.random() * colors.length)
@@ -291,46 +339,45 @@ function launchConfetti(amount = 100) {
 
 }
 
+
 function animateConfetti() {
 
     confettiCtx.clearRect(
         0,
         0,
-        confettiCanvas.width,
-        confettiCanvas.height
+        window.innerWidth,
+        window.innerHeight
     );
 
-    confettiParticles.forEach((particle, index) => {
+    confettiPieces.forEach((piece, index) => {
 
-        particle.y += particle.speed;
-        particle.x += particle.drift;
+        piece.y += piece.speed;
 
-        particle.rotation += 5;
+        piece.x += Math.sin(piece.y * 0.015) * piece.sway;
+
+        piece.rotation += piece.rotateSpeed;
 
         confettiCtx.save();
 
-        confettiCtx.translate(
-            particle.x,
-            particle.y
-        );
+        confettiCtx.translate(piece.x, piece.y);
 
-        confettiCtx.rotate(
-            particle.rotation * Math.PI / 180
-        );
+        confettiCtx.rotate(piece.rotation * Math.PI / 180);
 
-        confettiCtx.fillStyle = particle.color;
+        confettiCtx.fillStyle = piece.color;
 
         confettiCtx.fillRect(
-            -particle.size / 2,
-            -particle.size / 2,
-            particle.size,
-            particle.size * 1.5
+            -piece.size / 2,
+            -piece.size / 2,
+            piece.size,
+            piece.size * 0.55
         );
 
         confettiCtx.restore();
 
-        if (particle.y > confettiCanvas.height + 20) {
-            confettiParticles.splice(index, 1);
+        if (piece.y > window.innerHeight + 30) {
+
+            confettiPieces.splice(index, 1);
+
         }
 
     });
@@ -342,130 +389,300 @@ function animateConfetti() {
 animateConfetti();
 
 
-/* =========================================
-   5. SCRATCH CARD FUNCTIONALITY
-========================================= */
+/* =====================================
+   5. CELEBRATION FUNCTION
+===================================== */
 
-const rewardCards =
-    document.querySelectorAll(".reward-card");
+function celebrate() {
 
-rewardCards.forEach((card, cardIndex) => {
+    launchFireworks(9);
 
-    const canvas =
-        card.querySelector(".scratch-layer");
+    launchConfetti(220);
+
+}
+
+document.getElementById("celebrateButton")
+    .addEventListener("click", celebrate);
+
+document.getElementById("finalCelebrate")
+    .addEventListener("click", () => {
+
+        celebrate();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+
+/* =====================================
+   6. ORIGINAL BACKGROUND MUSIC
+   Synthesized upbeat celebration melody
+===================================== */
+
+const musicBtn = document.getElementById("musicBtn");
+
+const musicText = document.getElementById("musicText");
+
+const musicIcon = document.getElementById("musicIcon");
+
+let audioContext = null;
+
+let musicPlaying = false;
+
+let musicInterval = null;
+
+let melodyIndex = 0;
+
+
+// Notes for an original upbeat melody.
+
+const melody = [
+    523.25, 659.25, 783.99, 1046.50,
+    880, 783.99, 659.25, 587.33,
+    659.25, 783.99, 880, 1046.50,
+    1174.66, 1046.50, 880, 783.99
+];
+
+
+function playNote(frequency, duration = 0.3) {
+
+    if (!audioContext || !musicPlaying) return;
+
+    const oscillator = audioContext.createOscillator();
+
+    const gain = audioContext.createGain();
+
+    const now = audioContext.currentTime;
+
+    oscillator.type = "triangle";
+
+    oscillator.frequency.setValueAtTime(
+        frequency,
+        now
+    );
+
+    gain.gain.setValueAtTime(0.0001, now);
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.10,
+        now + 0.03
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        now + duration
+    );
+
+    oscillator.connect(gain);
+
+    gain.connect(audioContext.destination);
+
+    oscillator.start(now);
+
+    oscillator.stop(now + duration + 0.05);
+
+}
+
+
+async function toggleMusic() {
+
+    try {
+
+        if (!audioContext) {
+
+            const AudioContextClass =
+                window.AudioContext ||
+                window.webkitAudioContext;
+
+            if (!AudioContextClass) {
+
+                alert("Audio is not supported by this browser.");
+
+                return;
+            }
+
+            audioContext = new AudioContextClass();
+
+        }
+
+        if (musicPlaying) {
+
+            musicPlaying = false;
+
+            clearInterval(musicInterval);
+
+            await audioContext.suspend();
+
+            musicText.textContent = "Play Music";
+
+            musicIcon.textContent = "♫";
+
+            return;
+
+        }
+
+        await audioContext.resume();
+
+        musicPlaying = true;
+
+        musicText.textContent = "Stop Music";
+
+        musicIcon.textContent = "♪";
+
+        musicInterval = setInterval(() => {
+
+            playNote(melody[melodyIndex], 0.35);
+
+            melodyIndex = (melodyIndex + 1) % melody.length;
+
+        }, 350);
+
+    } catch (error) {
+
+        console.error("Music error:", error);
+
+        musicText.textContent = "Play Music";
+
+        musicPlaying = false;
+
+    }
+
+}
+
+musicBtn.addEventListener("click", toggleMusic);
+
+
+/* =====================================
+   7. REALISTIC GOLD SCRATCH CARDS
+===================================== */
+
+document.querySelectorAll(".reward-card").forEach(card => {
+
+    const canvas = card.querySelector(".scratch-layer");
 
     const ctx = canvas.getContext("2d", {
         willReadFrequently: true
     });
 
-    const overlay =
-        card.querySelector(".scratch-overlay-text");
+    let scratching = false;
 
-    const status =
-        card.querySelector(".card-status");
+    let unlocked = false;
 
-    let isScratching = false;
-    let isRevealed = false;
+    let lastCheck = 0;
 
-    function setupScratchCard() {
 
-        const rect = canvas.getBoundingClientRect();
+    function setupScratch() {
 
-        const dpr = Math.min(
-            window.devicePixelRatio || 1,
-            2
-        );
+        const rect = card.getBoundingClientRect();
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
         canvas.width = Math.round(rect.width * dpr);
+
         canvas.height = Math.round(rect.height * dpr);
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        // Silver and purple scratch surface
+        // Metallic golden surface
 
         const gradient = ctx.createLinearGradient(
-            0,
-            0,
-            rect.width,
-            rect.height
+            0, 0, rect.width, rect.height
         );
 
-        gradient.addColorStop(0, "#1b2450");
-        gradient.addColorStop(0.5, "#7046a5");
-        gradient.addColorStop(1, "#172b54");
+        gradient.addColorStop(0, "#fff0b1");
+
+        gradient.addColorStop(0.18, "#d6a536");
+
+        gradient.addColorStop(0.35, "#fff3c2");
+
+        gradient.addColorStop(0.55, "#b87b19");
+
+        gradient.addColorStop(0.75, "#f7d36c");
+
+        gradient.addColorStop(1, "#9c681a");
 
         ctx.globalCompositeOperation = "source-over";
 
         ctx.fillStyle = gradient;
 
-        ctx.fillRect(
-            0,
-            0,
-            rect.width,
-            rect.height
-        );
+        ctx.fillRect(0, 0, rect.width, rect.height);
 
-        // Decorative text
 
-        ctx.fillStyle = "rgba(255,255,255,0.15)";
+        // Decorative gold lines
 
-        ctx.font = "bold 18px Poppins";
+        ctx.strokeStyle = "rgba(255,255,255,.35)";
 
-        ctx.textAlign = "center";
+        ctx.lineWidth = 1;
 
-        ctx.fillText(
-            "2027 ✨",
-            rect.width / 2,
-            rect.height - 25
-        );
+        for (let i = -rect.height; i < rect.width; i += 22) {
+
+            ctx.beginPath();
+
+            ctx.moveTo(i, 0);
+
+            ctx.lineTo(i + rect.height, rect.height);
+
+            ctx.stroke();
+
+        }
+
+
+        // Gold sparkle dots
+
+        for (let i = 0; i < 120; i++) {
+
+            const x = Math.random() * rect.width;
+
+            const y = Math.random() * rect.height;
+
+            ctx.fillStyle = "rgba(255,255,255,.55)";
+
+            ctx.beginPath();
+
+            ctx.arc(x, y, Math.random() * 1.5, 0, Math.PI * 2);
+
+            ctx.fill();
+
+        }
+
+
+        // Reveal scratching layer
+
+        ctx.globalCompositeOperation = "destination-out";
 
     }
 
-    setupScratchCard();
 
     function getPosition(event) {
 
         const rect = canvas.getBoundingClientRect();
 
-        let clientX;
-        let clientY;
-
-        if (event.touches && event.touches.length > 0) {
-
-            clientX = event.touches[0].clientX;
-            clientY = event.touches[0].clientY;
-
-        } else {
-
-            clientX = event.clientX;
-            clientY = event.clientY;
-
-        }
-
         return {
-            x: clientX - rect.left,
-            y: clientY - rect.top
+
+            x: event.clientX - rect.left,
+
+            y: event.clientY - rect.top
+
         };
 
     }
 
+
     function scratch(event) {
 
-        if (!isScratching || isRevealed) {
-            return;
-        }
+        if (!scratching || unlocked) return;
 
-        const position = getPosition(event);
-
-        ctx.globalCompositeOperation =
-            "destination-out";
+        const pos = getPosition(event);
 
         ctx.beginPath();
 
         ctx.arc(
-            position.x,
-            position.y,
-            25,
+            pos.x,
+            pos.y,
+            23,
             0,
             Math.PI * 2
         );
@@ -474,82 +691,94 @@ rewardCards.forEach((card, cardIndex) => {
 
     }
 
-    function checkScratchProgress() {
 
-        if (isRevealed) return;
+    // Check how much gold coating has disappeared.
 
-        const imageData = ctx.getImageData(
+    function checkProgress() {
+
+        const width = canvas.width;
+
+        const height = canvas.height;
+
+        const image = ctx.getImageData(
             0,
             0,
-            canvas.width,
-            canvas.height
+            width,
+            height
         );
 
-        const pixels = imageData.data;
+        const data = image.data;
 
-        let transparentPixels = 0;
+        let transparent = 0;
 
-        const totalPixels = pixels.length / 4;
+        let total = 0;
 
-        // Check every 16th pixel for performance
+        // Sample pixels to keep performance smooth.
 
-        for (let i = 3; i < pixels.length; i += 64) {
+        const step = 4 * 12;
 
-            if (pixels[i] === 0) {
-                transparentPixels++;
+        for (let i = 3; i < data.length; i += step) {
+
+            total++;
+
+            if (data[i] < 80) {
+
+                transparent++;
+
             }
 
         }
 
-        const checkedPixels =
-            Math.ceil(totalPixels / 16);
+        const percentage = transparent / total;
 
-        const progress =
-            transparentPixels / checkedPixels;
+        if (percentage > 0.38) {
 
-        if (progress > 0.38) {
-            revealCard();
+            unlockCard();
+
         }
 
     }
 
-    function revealCard() {
 
-        if (isRevealed) return;
+    function unlockCard() {
 
-        isRevealed = true;
+        if (unlocked) return;
 
-        ctx.clearRect(
-            0,
-            0,
-            canvas.width,
-            canvas.height
-        );
+        unlocked = true;
 
-        canvas.style.display = "none";
+        scratching = false;
 
-        overlay.style.display = "none";
+        card.classList.add("unlocked");
 
-        card.classList.add("revealed");
+        canvas.style.transition = "opacity .5s ease";
 
-        status.textContent = "✨ ACHIEVEMENT UNLOCKED!";
+        canvas.style.opacity = "0";
 
-        launchConfetti(45);
+        setTimeout(() => {
 
-        const rect = card.getBoundingClientRect();
+            canvas.style.display = "none";
+
+        }, 550);
+
+        const status = card.querySelector(".card-status");
+
+        status.textContent = "UNLOCKED ✓";
+
+        launchConfetti(55);
 
         createFirework(
-            rect.left + rect.width / 2,
-            rect.top + rect.height / 2
+            window.innerWidth / 2,
+            window.innerHeight / 2
         );
 
     }
 
+
     canvas.addEventListener("pointerdown", event => {
 
-        if (isRevealed) return;
+        if (unlocked) return;
 
-        isScratching = true;
+        scratching = true;
 
         canvas.setPointerCapture(event.pointerId);
 
@@ -557,247 +786,44 @@ rewardCards.forEach((card, cardIndex) => {
 
     });
 
+
     canvas.addEventListener("pointermove", event => {
 
-        if (!isScratching || isRevealed) return;
+        if (!scratching || unlocked) return;
 
         scratch(event);
 
+        const now = performance.now();
+
+        if (now - lastCheck > 450) {
+
+            checkProgress();
+
+            lastCheck = now;
+
+        }
+
     });
+
 
     canvas.addEventListener("pointerup", () => {
 
-        if (!isScratching) return;
+        if (!scratching) return;
 
-        isScratching = false;
+        scratching = false;
 
-        checkScratchProgress();
+        checkProgress();
 
     });
+
 
     canvas.addEventListener("pointercancel", () => {
 
-        isScratching = false;
+        scratching = false;
 
     });
 
-    // Prevent context menu while scratching
 
-    canvas.addEventListener("contextmenu", event => {
-        event.preventDefault();
-    });
+    setupScratch();
 
 });
-
-
-/* =========================================
-   6. CELEBRATE BUTTON
-========================================= */
-
-const celebrateBtn =
-    document.getElementById("celebrateBtn");
-
-celebrateBtn.addEventListener("click", () => {
-
-    // Fireworks at random positions
-
-    for (let i = 0; i < 7; i++) {
-
-        setTimeout(() => {
-
-            createFirework(
-                Math.random() * fireworksCanvas.width,
-                Math.random() * fireworksCanvas.height * 0.65
-            );
-
-        }, i * 250);
-
-    }
-
-    launchConfetti(250);
-
-});
-
-
-/* =========================================
-   7. BACKGROUND MUSIC
-========================================= */
-
-// Music is generated using Web Audio API.
-// No external audio file is required.
-
-const musicBtn =
-    document.getElementById("musicBtn");
-
-let audioContext = null;
-let masterGain = null;
-let musicTimer = null;
-let musicPlaying = false;
-
-let noteIndex = 0;
-
-const melody = [
-    523.25, 659.25, 783.99, 659.25,
-    587.33, 698.46, 880.00, 698.46,
-    523.25, 659.25, 783.99, 1046.50,
-    880.00, 783.99, 659.25, 523.25
-];
-
-function playNote(frequency) {
-
-    if (!audioContext || !masterGain) return;
-
-    const oscillator =
-        audioContext.createOscillator();
-
-    const gain =
-        audioContext.createGain();
-
-    oscillator.type = "sine";
-
-    oscillator.frequency.value = frequency;
-
-    const now = audioContext.currentTime;
-
-    gain.gain.setValueAtTime(0.0001, now);
-
-    gain.gain.exponentialRampToValueAtTime(
-        0.08,
-        now + 0.03
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-        0.0001,
-        now + 0.45
-    );
-
-    oscillator.connect(gain);
-
-    gain.connect(masterGain);
-
-    oscillator.start(now);
-
-    oscillator.stop(now + 0.5);
-
-}
-
-async function startMusic() {
-
-    const AudioContextClass =
-        window.AudioContext || window.webkitAudioContext;
-
-    if (!AudioContextClass) {
-
-        alert("Your browser does not support Web Audio API.");
-
-        return;
-
-    }
-
-    if (!audioContext) {
-
-        audioContext = new AudioContextClass();
-
-        masterGain = audioContext.createGain();
-
-        masterGain.gain.value = 0.35;
-
-        masterGain.connect(audioContext.destination);
-
-    }
-
-    await audioContext.resume();
-
-    musicPlaying = true;
-
-    musicBtn.textContent = "🔇 Stop Music";
-
-    clearInterval(musicTimer);
-
-    musicTimer = setInterval(() => {
-
-        if (!musicPlaying) return;
-
-        playNote(melody[noteIndex]);
-
-        noteIndex = (noteIndex + 1) % melody.length;
-
-    }, 350);
-
-}
-
-function stopMusic() {
-
-    musicPlaying = false;
-
-    clearInterval(musicTimer);
-
-    musicTimer = null;
-
-    musicBtn.textContent = "🎵 Play Music";
-
-}
-
-musicBtn.addEventListener("click", async () => {
-
-    if (musicPlaying) {
-
-        stopMusic();
-
-    } else {
-
-        await startMusic();
-
-    }
-
-});
-
-
-/* =========================================
-   8. WINDOW RESIZE
-========================================= */
-
-window.addEventListener("resize", () => {
-
-    resizeStars();
-
-    resizeFireworks();
-
-    resizeConfetti();
-
-});
-
-
-/* =========================================
-   9. AUTOMATIC FIREWORKS
-========================================= */
-
-setInterval(() => {
-
-    if (document.hidden) return;
-
-    if (Math.random() > 0.5) {
-
-        createFirework(
-            Math.random() * fireworksCanvas.width,
-            Math.random() * fireworksCanvas.height * 0.5
-        );
-
-    }
-
-}, 2200);
-
-
-/* =========================================
-   10. CONSOLE MESSAGE
-========================================= */
-
-console.log(
-    "%c🎉 HAPPY NEW YEAR 2027! 🎉",
-    "color:#ffd166;font-size:22px;font-weight:bold;"
-);
-
-console.log(
-    "%cDream Big | Work Hard | Achieve More",
-    "color:#00e5ff;font-size:14px;"
-);
